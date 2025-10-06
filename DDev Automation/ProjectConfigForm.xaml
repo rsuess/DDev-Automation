@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="DDev_Automation.ProjectConfigForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DDEV Project Configuration" Height="700" Width="500"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <GroupBox Header="Project Settings" Margin="0,0,0,10">
+                    <StackPanel Margin="5">
+                        <Label Content="Project Type:"/>
+                        <ComboBox x:Name="projectTypeCombo" Margin="0,0,0,10">
+                            <ComboBoxItem Content="backdrop"/>
+                            <ComboBoxItem Content="craftcms"/>
+                            <ComboBoxItem Content="django4"/>
+                            <ComboBoxItem Content="drupal"/>
+                            <ComboBoxItem Content="drupal6"/>
+                            <ComboBoxItem Content="drupal7"/>
+                            <ComboBoxItem Content="laravel"/>
+                            <ComboBoxItem Content="magento"/>
+                            <ComboBoxItem Content="magento2"/>
+                            <ComboBoxItem Content="php"/>
+                            <ComboBoxItem Content="python"/>
+                            <ComboBoxItem Content="shopware6"/>
+                            <ComboBoxItem Content="silverstripe"/>
+                            <ComboBoxItem Content="typo3"/>
+                            <ComboBoxItem Content="wordpress"/>
+                        </ComboBox>
+
+                        <Label Content="Project Name:"/>
+                        <TextBox x:Name="projectNameText" Margin="0,0,0,10"/>
+
+                        <Label Content="Doc Root:"/>
+                        <TextBox x:Name="docRootText" Text="pub" Margin="0,0,0,10"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Server Settings" Margin="0,0,0,10">
+                    <StackPanel Margin="5">
+                        <Label Content="PHP Version:"/>
+                        <ComboBox x:Name="phpVersionCombo" Margin="0,0,0,10">
+                            <ComboBoxItem Content="5.6"/>
+                            <ComboBoxItem Content="7.0"/>
+                            <ComboBoxItem Content="7.1"/>
+                            <ComboBoxItem Content="7.2"/>
+                            <ComboBoxItem Content="7.3"/>
+                            <ComboBoxItem Content="7.4"/>
+                            <ComboBoxItem Content="8.0"/>
+                            <ComboBoxItem Content="8.1"/>
+                            <ComboBoxItem Content="8.2"/>
+                            <ComboBoxItem Content="8.3"/>
+                            <ComboBoxItem Content="8.4"/>
+                        </ComboBox>
+
+                        <Label Content="Webserver Type:"/>
+                        <ComboBox x:Name="webserverTypeCombo" Margin="0,0,0,10">
+                            <ComboBoxItem Content="nginx-fpm"/>
+                            <ComboBoxItem Content="apache-fpm"/>
+                            <ComboBoxItem Content="nginx-gunicorn"/>
+                        </ComboBox>
+
+                        <Label Content="Database Type:"/>
+                        <ComboBox x:Name="databaseTypeCombo" Margin="0,0,0,10">
+                            <ComboBoxItem Content="mysql"/>
+                            <ComboBoxItem Content="mariadb"/>
+                            <ComboBoxItem Content="postgres"/>
+                        </ComboBox>
+
+                        <Label Content="Database Version:"/>
+                        <TextBox x:Name="databaseVersionText" Margin="0,0,0,10"/>
+
+                        <Label Content="Composer Version:"/>
+                        <TextBox x:Name="composerVersionText" Text="2" Margin="0,0,0,10"/>
+                        
+                        <CheckBox x:Name="enableOpenSearchCheck" Content="Enable OpenSearch" Margin="0,5,0,5"/>
+                        <CheckBox x:Name="enableVarnishCheck" Content="Enable Varnish" Margin="0,5,0,5"/>
+                        <CheckBox x:Name="enableRabbitMqCheck" Content="Enable RabbitMQ" Margin="0,0,0,10"/>
+
+                        <Label Content="Additional FQDNs:"/>
+                        <TextBox x:Name="additionalFqdnsText" Height="60" TextWrapping="Wrap" AcceptsReturn="True" 
+                                VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button x:Name="saveButton" Content="Save" Width="75" Margin="0,0,10,0" Click="SaveButton_Click"/>
+                    <Button x:Name="cancelButton" Content="Cancel" Width="75" Click="CancelButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

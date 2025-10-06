@@ -1,0 +1,13 @@
+﻿<Application x:Class="DDev_Automation.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:DDev_Automation"
+             xmlns:converters="clr-namespace:DDev_Automation.Converters"
+             StartupUri="ProjectList.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <converters:StatusToEnabledConverter x:Key="StatusToEnabledConverter"/>
+            <converters:StatusToStartStopConverter x:Key="StatusToStartStopConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
